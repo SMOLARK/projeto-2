@@ -1,0 +1,129 @@
+/* Reset básico de estilos */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f4f7f6;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  background-color: #003366;
+  color: #ffffff;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Layout dos cartões */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px 20px;
+  flex: 1;
+}
+
+/* Efeito 3D nos Cartões */
+.card {
+  background-color: transparent;
+  width: 300px;
+  height: 250px;
+  perspective: 1000px; /* Cria o efeito de profundidade 3D */
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+/* Gira o cartão ao passar o mouse */
+.card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Estilo da Frente (Fake) */
+.card-front {
+  background-color: #ffffff;
+  border: 2px solid #e74c3c;
+}
+
+/* Estilo do Verso (Verdadeiro) */
+.card-back {
+  background-color: #e8f8f5;
+  border: 2px solid #2ecc71;
+  transform: rotateY(180deg);
+}
+
+/* Tags identificadoras */
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.fake .badge {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.truth .badge {
+  background-color: #2ecc71;
+  color: white;
+}
+
+h2 {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: #2c3e50;
+}
+
+p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #34495e;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: #003366;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
